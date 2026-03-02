@@ -1,0 +1,49 @@
+version: "3.9"
+
+services:
+  # ---------------------------------------------------------------
+  # analysis: runs the full pipeline and saves outputs to ./outputs
+  # ---------------------------------------------------------------
+  analysis:
+    build:
+      context: .
+      target: final
+    image: bdd100k-analysis:latest
+    container_name: bdd100k_analysis
+    volumes:
+      - ${BDD_DATA_ROOT:-./data/bdd100k}:/data/bdd100k:ro   # mount dataset (read-only)
+      - ./outputs:/outputs                                     # write analysis outputs here
+    environment:
+      - BDD_DATA_ROOT=/data/bdd100k
+      - ANALYSIS_OUTPUTS=/outputs
+    command: >
+      python main.py
+        --data-root /data/bdd100k
+        --output-dir /outputs
+        --splits train val
+        --sample-vis 20
+
+  # ---------------------------------------------------------------
+  # dashboard: Streamlit web UI for interactive exploration
+  #            Requires analysis to have been run first.
+  # ---------------------------------------------------------------
+  dashboard:
+    build:
+      context: .
+      target: final
+    image: bdd100k-analysis:latest
+    container_name: bdd100k_dashboard
+    volumes:
+      - ./outputs:/outputs:ro     # read-only: consume pre-computed outputs
+    environment:
+      - ANALYSIS_OUTPUTS=/outputs
+    command: >
+      python -m streamlit run dashboard/app.py
+        --server.port=8501
+        --server.address=0.0.0.0
+        --server.headless=true
+    ports:
+      - "8501:8501"
+    depends_on:
+      analysis:
+        condition: service_completed_successfully

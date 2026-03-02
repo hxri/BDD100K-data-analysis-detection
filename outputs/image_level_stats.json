@@ -1,0 +1,72 @@
+{
+  "train": {
+    "total_images": 70000,
+    "empty_images": 0,
+    "objects_per_image": {
+      "mean": 18.405785714285713,
+      "std": 9.623833997488969,
+      "min": 4,
+      "max": 91,
+      "median": 17.0
+    },
+    "weather": {
+      "clear": 37412,
+      "rainy": 5083,
+      "undefined": 8134,
+      "snowy": 5571,
+      "overcast": 8784,
+      "partly cloudy": 4886,
+      "foggy": 130
+    },
+    "scene": {
+      "city street": 43581,
+      "highway": 17414,
+      "residential": 8105,
+      "parking lot": 378,
+      "undefined": 366,
+      "tunnel": 129,
+      "gas stations": 27
+    },
+    "timeofday": {
+      "daytime": 36800,
+      "dawn/dusk": 5033,
+      "night": 28028,
+      "undefined": 139
+    }
+  },
+  "val": {
+    "total_images": 10000,
+    "empty_images": 0,
+    "objects_per_image": {
+      "mean": 18.5578,
+      "std": 9.596752531976637,
+      "min": 4,
+      "max": 66,
+      "median": 17.0
+    },
+    "weather": {
+      "overcast": 1239,
+      "clear": 5346,
+      "undefined": 1157,
+      "rainy": 738,
+      "snowy": 769,
+      "partly cloudy": 738,
+      "foggy": 13
+    },
+    "scene": {
+      "city street": 6112,
+      "highway": 2499,
+      "tunnel": 27,
+      "residential": 1253,
+      "parking lot": 49,
+      "gas stations": 7,
+      "undefined": 53
+    },
+    "timeofday": {
+      "daytime": 5258,
+      "night": 3929,
+      "dawn/dusk": 778,
+      "undefined": 35
+    }
+  }
+}

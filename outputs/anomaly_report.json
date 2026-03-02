@@ -1,0 +1,14 @@
+{
+  "train": {
+    "tiny_boxes": 43085,
+    "extreme_aspect": 816,
+    "out_of_bounds": 0,
+    "zero_area": 395
+  },
+  "val": {
+    "tiny_boxes": 6178,
+    "extreme_aspect": 105,
+    "out_of_bounds": 0,
+    "zero_area": 52
+  }
+}
